@@ -167,6 +167,11 @@ const CONTACTS = [
   { label: { en: "LinkedIn", ru: "LinkedIn" }, value: "Aisha Ilakhunova", href: "https://www.linkedin.com/in/aisha-ilaxunova-201a65415" },
 ];
 
+const NOTION_LINKS = {
+  en: "https://app.notion.com/p/Aisha-Portfolio-37cedf791e9e802c8a16d1c87123a97d?source=copy_link",
+  ru: "https://app.notion.com/p/37cedf791e9e8060859aff5aef7859a1?source=copy_link",
+};
+
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const t = T[lang];
@@ -284,7 +289,15 @@ export default function Home() {
             </a>
           ))}
         </div>
-        <p className="mt-20 text-sm" style={{ color: "#374151" }}>{t.footer}</p>
+        <div className="mt-12">
+          <a href={NOTION_LINKS[lang]} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-opacity hover:opacity-80"
+            style={{ background: "rgba(167,139,250,0.1)", border: "1px solid rgba(167,139,250,0.3)", color: "#a78bfa" }}>
+            <span>📋</span>
+            {lang === "en" ? "View Full Portfolio on Notion" : "Полное портфолио в Notion"}
+          </a>
+        </div>
+        <p className="mt-10 text-sm" style={{ color: "#374151" }}>{t.footer}</p>
       </section>
     </main>
   );
